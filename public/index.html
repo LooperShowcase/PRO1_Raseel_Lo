@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hacker Puzzle Game</title>
+    <style>
+      /* Set up a dark, terminal-like background */
+      body {
+        font-family: "Courier New", monospace;
+        background-color: #0e0e0e;
+        color: #00ff00; /* Green text for terminal effect */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      /* Container to hold the content */
+      .container {
+        background-color: rgba(0, 0, 0, 0.8); /* Slight transparency */
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        width: 100%;
+        max-width: 600px;
+      }
+
+      /* Title styling */
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        animation: blinkText 1.5s infinite step-end;
+      }
+
+      /* Simulate a terminal cursor blink */
+      @keyframes blinkText {
+        0%,
+        50%,
+        100% {
+          border-right: 3px solid #00ff00;
+        }
+        25%,
+        75% {
+          border-right: none;
+        }
+      }
+
+      /* User info box with glitch effect */
+      .user-info {
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
+        margin-top: 20px;
+        animation: glitch 1.5s infinite alternate;
+      }
+
+      /* Glitch effect */
+      @keyframes glitch {
+        0% {
+          text-shadow: 2px 0 3px rgba(0, 255, 0, 0.6),
+            -2px 0 5px rgba(0, 255, 0, 0.6);
+          transform: skew(0.5deg);
+        }
+        20% {
+          text-shadow: -2px 0 5px rgba(0, 255, 0, 0.6),
+            2px 0 3px rgba(0, 255, 0, 0.6);
+          transform: skew(-0.5deg);
+        }
+        40% {
+          text-shadow: 2px 0 3px rgba(0, 255, 0, 0.6),
+            -2px 0 5px rgba(0, 255, 0, 0.6);
+          transform: skew(0.5deg);
+        }
+        60% {
+          text-shadow: -2px 0 5px rgba(0, 255, 0, 0.6),
+            2px 0 3px rgba(0, 255, 0, 0.6);
+          transform: skew(-0.5deg);
+        }
+        80% {
+          text-shadow: 2px 0 3px rgba(0, 255, 0, 0.6),
+            -2px 0 5px rgba(0, 255, 0, 0.6);
+          transform: skew(0.5deg);
+        }
+        100% {
+          text-shadow: -2px 0 5px rgba(0, 255, 0, 0.6),
+            2px 0 3px rgba(0, 255, 0, 0.6);
+          transform: skew(-0.5deg);
+        }
+      }
+
+      /* Input styling */
+      input {
+        background-color: #222;
+        color: #00ff00;
+        border: none;
+        padding: 10px;
+        font-size: 1.2rem;
+        margin-top: 20px;
+        border-radius: 5px;
+      }
+
+      button {
+        background-color: #00ff00;
+        border: none;
+        color: #000;
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        margin-top: 20px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #00cc00;
+      }
+
+      /* Smooth animation for fading in data */
+      .fadeIn {
+        opacity: 0;
+        animation: fadeIn 2s forwards;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Error message styling */
+      .error-message {
+        font-size: 1.2rem;
+        color: red;
+        margin-top: 20px;
+        text-shadow: 1px 1px 3px rgba(255, 0, 0, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Decrypt the Message</h1>
+      <div class="user-info">
+        <p>
+          Here's a ciphered message that you need to decrypt to reveal the name
+          and email:
+        </p>
+        <p><strong>Ciphered Message: </strong> Uifsf jt b tfdsfu dpef!</p>
+        <input
+          type="text"
+          id="decryptInput"
+          placeholder="Enter your decryption"
+        />
+        <button onclick="checkSolution()">Submit</button>
+        <p id="feedback"></p>
+      </div>
+      <div id="error" class="error-message"></div>
+    </div>
+
+    <script>
+      // Variables to hold user data
+      let userName = "";
+      let userEmail = "";
+
+      // Fetch user data from API (Example endpoint)
+      fetch('/api/data')
+        .then(response => response.json())
+        .then(data => {
+          userName = data.name;
+          userEmail = data.email;
+        })
+        .catch(error => {
+          console.error("Error fetching user data:", error);
+        });
+
+      // Correct ciphered message
+      const correctMessage = "There is a secret code!";
+
+      // Function to check the user's input
+      function checkSolution() {
+        const userInput = document.getElementById("decryptInput").value;
+        const feedback = document.getElementById("feedback");
+
+        if (userInput.toLowerCase() === correctMessage.toLowerCase()) {
+          feedback.textContent = `Access Granted! Name: ${userName}, Email: ${userEmail}`;
+          feedback.style.color = "green";
+        } else {
+          feedback.textContent = "Access Denied: Incorrect decryption.";
+          feedback.style.color = "red";
+        }
+      }
+    </script>
+  </body>
+</html>

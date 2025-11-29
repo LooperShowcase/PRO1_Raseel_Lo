@@ -1,0 +1,12 @@
+
+{
+"users":[    
+    {"id": 1, "name": "John Doe", "email": "johndoe@example.com", "age": 28, "city": "New York"},
+    {"id": 2, "name": "Jane Smith", "email": "janesmith@example.com", "age": 34, "city": "Los Angeles"},
+    {"id": 3, "name": "Emily Johnson", "email": "emilyj@example.com", "age": 22, "city": "Chicago"},
+    {"id": 4, "name": "Michael Brown", "email": "michaelb@example.com", "age": 40, "city": "Houston"},
+    {"id": 5, "name": "Sarah Williams", "email": "sarahw@example.com", "age": 25, "city": "Phoenix"},
+    {"id": 6, "name": "David Lee", "email": "davidl@example.com", "age": 31, "city": "San Francisco"},
+    {"id": 7, "name": "Laura Martinez", "email": "lauram@example.com", "age": 27, "city": "Miami"}
+]
+}
